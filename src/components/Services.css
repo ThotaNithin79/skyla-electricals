@@ -1,0 +1,139 @@
+/* src/components/Services.css */
+
+.services-section {
+  padding: 100px 0;
+  background-color: var(--light-gray);
+  overflow: hidden; /* Hide elements before they animate in */
+}
+
+.services-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+/* --- Section Header Styling --- */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+/* Professional accent line under the title */
+.section-title-underline {
+  display: block;
+  width: 80px;
+  height: 4px;
+  background-color: var(--accent-color);
+  margin: 0 auto 1.5rem auto;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-color);
+  max-width: 650px;
+  margin: 0 auto;
+  opacity: 0.8;
+}
+
+/* --- The Card Grid --- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+}
+
+/* --- Individual Card Styling --- */
+.service-card {
+  background-color: var(--background-color);
+  border-radius: 8px;
+  padding: 40px;
+  text-align: left; /* Align text left for a more corporate feel */
+  border: 1px solid #e9ecef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  
+  /* Animation styles */
+  opacity: 0;
+  transform: translateY(30px);
+  transition-property: opacity, transform;
+  transition-duration: 0.6s;
+  transition-timing-function: ease-out;
+}
+
+/* The professional "lift" effect on hover */
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(13, 37, 63, 0.1);
+  border-color: var(--accent-color);
+}
+
+/* --- Refined Icon Styling --- */
+.service-icon-wrapper {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  background-color: #eef6ff; /* A very light, professional blue */
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.service-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.service-description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-color);
+  flex-grow: 1; /* Pushes the 'Learn More' link to the bottom */
+  margin-bottom: 1.5rem;
+}
+
+/* --- "Learn More" Link --- */
+.learn-more-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.3s ease;
+}
+
+.learn-more-link:hover {
+  color: var(--secondary-color);
+}
+
+.learn-more-link span {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.learn-more-link:hover span {
+  transform: translateX(5px); /* Arrow moves on hover */
+}
+
+
+/* --- Animation Trigger Class --- */
+.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

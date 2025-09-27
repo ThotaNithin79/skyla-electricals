@@ -1,0 +1,33 @@
+/* src/index.css */
+
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- Enable Smooth Scrolling --- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- CSS Variables (Our Corporate Color Palette) --- */
+:root {
+  --primary-color: #0D253F;   /* A deep, trustworthy navy blue */
+  --accent-color: #FFD700;    /* A vibrant gold/yellow for energy */
+  --secondary-color: #007bff;  /* A standard blue for links/highlights */
+  --text-color: #333333;      /* A dark grey for readable text */
+  --background-color: #FFFFFF; /* Clean white background */
+  --light-gray: #f8f9fa;      /* A light grey for section backgrounds */
+}
+
+/* --- Global Styles --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif; /* Applying our professional font */
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}

@@ -1,0 +1,171 @@
+/* src/components/Navbar.css */
+
+.navbar {
+  background: transparent; /* Start transparent for the hero overlay effect */
+  height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  position: fixed; /* Use fixed positioning for the on-scroll effect */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  transition: background-color 0.4s ease, height 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* --- DYNAMIC SCROLLED STATE --- */
+.navbar.scrolled {
+  background-color: var(--background-color);
+  height: 75px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 40px;
+}
+
+.navbar-logo {
+  color: var(--background-color); /* Start white to show on hero image */
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1.8rem;
+  font-weight: 700;
+  transition: color 0.4s ease;
+}
+
+.navbar.scrolled .navbar-logo {
+  color: var(--primary-color); /* Change color to dark blue on scroll */
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-item {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  color: var(--background-color); /* Start white */
+  text-decoration: none;
+  padding: 0 1.5rem;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.4s ease;
+}
+
+.navbar.scrolled .nav-link {
+  color: var(--text-color); /* Change text color on scroll */
+}
+
+/* The sleek underline hover effect */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 20px;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 3px;
+  background-color: var(--accent-color);
+  transform: scaleX(0);
+  transition: transform 0.3s ease-in-out;
+}
+.navbar.scrolled .nav-link:hover::after {
+  transform: scaleX(1);
+}
+.navbar.scrolled .nav-link:hover {
+  color: var(--primary-color);
+}
+
+
+/* --- THE CTA BUTTON --- */
+.nav-button {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-left: 1.5rem;
+  transition: all 0.3s ease;
+}
+.nav-button:hover {
+  background-color: #ffc400;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+/* Disable underline effect for the button */
+.nav-button::after { display: none; }
+
+
+/* --- MOBILE MENU ICON --- */
+.menu-icon {
+  display: none; /* Hidden on desktop */
+  cursor: pointer;
+  color: var(--background-color);
+}
+.navbar.scrolled .menu-icon {
+  color: var(--primary-color);
+}
+
+
+/* --- RESPONSIVE MEDIA QUERY --- */
+@media screen and (max-width: 960px) {
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 90vh;
+    position: absolute;
+    top: 90px; /* Position it below the initial navbar height */
+    left: -100%; /* Start off-screen */
+    opacity: 0;
+    transition: all 0.5s ease;
+    background: #fff;
+  }
+
+  .navbar.scrolled .nav-menu {
+    top: 75px; /* Adjust top position for scrolled navbar */
+  }
+
+  .nav-menu.active {
+    left: 0; /* Slide in */
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .nav-item {
+    width: 100%;
+    padding: 1rem 0;
+  }
+
+  .nav-link {
+    color: var(--text-color); /* Text is always dark in mobile menu */
+    width: 100%;
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 1.5rem;
+  }
+  .nav-link::after { display: none; } /* Disable underline effect on mobile */
+
+  .nav-button {
+    width: 80%;
+    margin: 1.5rem auto;
+  }
+
+  .menu-icon {
+    display: block; /* Show the hamburger icon */
+  }
+}
